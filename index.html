@@ -918,11 +918,17 @@
      ===================================================================== */
   function renderHero() {
     const picks = [23, 19, 12].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean); // Ignite V400, Waka 50K, Life Pod 40K
-    const sizes = ['w-24 h-32 sm:w-32 sm:h-40 mt-16', 'w-32 h-44 sm:w-44 sm:h-56', 'w-24 h-32 sm:w-32 sm:h-40 mt-16'];
-    document.getElementById('hero-pods').innerHTML = picks.map((p, i) => `
-      <div class="${sizes[i]} animate-float-slow drop-shadow-[0_30px_30px_rgba(0,0,0,.7)]" style="animation-delay:${i * -2.4}s">
-        ${podSVG(p, 'hero' + i)}
-      </div>`).join('');
+    const sizes = ['w-24 h-32 sm:w-36 sm:h-48 mt-16', 'w-32 h-44 sm:w-48 sm:h-64', 'w-24 h-32 sm:w-36 sm:h-48 mt-16'];
+    const tilt = ['-rotate-6', '', 'rotate-6'];
+    document.getElementById('hero-pods').innerHTML = picks.map((p, i) => {
+      const src = photoFor(p);
+      return `
+      <div class="${sizes[i]} animate-float-slow" style="animation-delay:${i * -2.4}s">
+        ${src
+          ? `<img src="${src}" alt="${escapeHTML(p.name)}" class="w-full h-full object-cover rounded-2xl ring-1 ring-gold-400/30 shadow-2xl shadow-black/70 ${tilt[i]}" />`
+          : `<div class="w-full h-full drop-shadow-[0_30px_30px_rgba(0,0,0,.7)]">${podSVG(p, 'hero' + i)}</div>`}
+      </div>`;
+    }).join('');
   }
 
   /* =====================================================================
